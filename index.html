@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noyonika Mandal — Product Engineer &amp; Growth Log</title>
+  <meta name="description" content="Portfolio and engineering growth log of Noyonika Mandal — Product-minded Software Engineer building SaaS, backend systems, Data/ETL pipelines, and open-source software." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbf6f0;
+      --bg-warm: #f5ebe1;
+      --surface: #ffffff;
+      --surface-soft: #fff9f5;
+      --pink-soft: #fde8ef;
+      --pink-mid: #f4b8ce;
+      --pink-accent: #d96592;
+      --pink-deep: #b84572;
+      --beige-border: #eadcd0;
+      --pink-border: #f2cfd9;
+      --text: #3a2d2d;
+      --muted: #786565;
+      --lcd-bg: #f6ede4;
+      --lcd-border: #e4d3c5;
+      --seg-off: rgba(217, 101, 146, 0.13);
+      --seg-on: #d64f83;
+      --seg-glow: rgba(214, 79, 131, 0.28);
+      --shadow-soft: 0 10px 28px rgba(154, 107, 107, 0.08);
+      --shadow-hover: 0 14px 32px rgba(217, 101, 146, 0.14);
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      /* Subtle repeating neko paw SVG wallpaper */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg transform='translate(38 36) rotate(-18)' fill='%23e8a4bc' fill-opacity='0.22'%3E%3Cellipse cx='14' cy='18' rx='9' ry='7.5'/%3E%3Cellipse cx='4' cy='7' rx='3.3' ry='4.5' transform='rotate(-22 4 7)'/%3E%3Cellipse cx='10.5' cy='3' rx='3.3' ry='4.6' transform='rotate(-6 10.5 3)'/%3E%3Cellipse cx='18' cy='3' rx='3.3' ry='4.6' transform='rotate(8 18 3)'/%3E%3Cellipse cx='24.5' cy='7.5' rx='3.3' ry='4.5' transform='rotate(24 24.5 7.5)'/%3E%3C/g%3E%3Cg transform='translate(124 118) rotate(20)' fill='%23d9c0ad' fill-opacity='0.25'%3E%3Cellipse cx='14' cy='18' rx='9' ry='7.5'/%3E%3Cellipse cx='4' cy='7' rx='3.3' ry='4.5' transform='rotate(-22 4 7)'/%3E%3Cellipse cx='10.5' cy='3' rx='3.3' ry='4.6' transform='rotate(-6 10.5 3)'/%3E%3Cellipse cx='18' cy='3' rx='3.3' ry='4.6' transform='rotate(8 18 3)'/%3E%3Cellipse cx='24.5' cy='7.5' rx='3.3' ry='4.5' transform='rotate(24 24.5 7.5)'/%3E%3C/g%3E%3Ccircle cx='145' cy='34' r='2.5' fill='%23f2b8cd' fill-opacity='0.3'/%3E%3Ccircle cx='34' cy='140' r='2.2' fill='%23dfd0c2' fill-opacity='0.38'/%3E%3C/svg%3E");
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--pink-deep);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    a:hover { color: var(--pink-accent); text-decoration: underline; }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.35rem 4.5rem;
+    }
+
+    /* Top Retro-Cozy LCD Status Bar */
+    .lcd-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--beige-border);
+      border-radius: 18px;
+      padding: 0.7rem 1rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lcd-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .window-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+    .window-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+    .dot-1 { background: #f3a6be; }
+    .dot-2 { background: #edd4be; }
+    .dot-3 { background: #d9c5b2; }
+
+    .lcd-widgets {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .lcd-screen {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--lcd-bg);
+      border: 1.5px solid var(--lcd-border);
+      box-shadow: inset 0 2px 5px rgba(122, 92, 78, 0.08);
+      border-radius: 10px;
+      padding: 0.32rem 0.6rem;
+    }
+
+    .lcd-label {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      line-height: 0;
+    }
+
+    .seg-digit {
+      display: block;
+      filter: drop-shadow(0 0 2.5px var(--seg-glow));
+    }
+
+    .paw-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--pink-soft);
+      border: 1.5px solid var(--pink-border);
+      color: var(--pink-deep);
+      border-radius: 10px;
+      padding: 0.32rem 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .paw-btn:hover { background: #fbdce7; transform: translateY(-1px); }
+    .paw-btn:active { transform: scale(0.96); }
+
+    /* Hero Card */
+    .hero {
+      position: relative;
+      background: var(--surface);
+      border: 1.5px solid var(--beige-border);
+      border-radius: 26px;
+      padding: 2.35rem 2.2rem;
+      margin-bottom: 2.4rem;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -35px;
+      top: -35px;
+      width: 190px;
+      height: 190px;
+      background: radial-gradient(circle, rgba(248, 206, 222, 0.55) 0%, rgba(251, 246, 240, 0) 70%);
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .cute-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      border: 1px solid var(--pink-border);
+      font-weight: 500;
+    }
+
+    .cute-badge.cream {
+      background: var(--bg-warm);
+      color: var(--text);
+      border-color: var(--beige-border);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.15rem, 4.5vw, 3.05rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--pink-deep);
+      margin-bottom: 1.1rem;
+    }
+
+    .bio {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 68ch;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.58rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--beige-border);
+      background: var(--surface-soft);
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--pink-mid);
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .btn.primary {
+      background: var(--pink-accent);
+      border-color: var(--pink-accent);
+      color: #ffffff;
+    }
+    .btn.primary:hover {
+      background: var(--pink-deep);
+      border-color: var(--pink-deep);
+      color: #ffffff;
+    }
+
+    /* Mini 7-Segment Stat Strip inside Hero */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      padding-top: 1.35rem;
+      border-top: 1.5px dashed var(--beige-border);
+    }
+
+    .stat-tile {
+      background: var(--bg);
+      border: 1px solid var(--beige-border);
+      border-radius: 14px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .stat-meta span {
+      display: block;
+      font-size: 0.72rem;
+      font-family: var(--mono);
+      color: var(--muted);
+    }
+    .stat-meta strong {
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    /* Section Headings with 7-Segment Counter */
+    section { margin-bottom: 2.6rem; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .section-title h2 {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .section-note {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.05rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--beige-border);
+      border-radius: 20px;
+      padding: 1.35rem 1.4rem;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--pink-mid);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card.featured {
+      background: linear-gradient(135deg, #ffffff 0%, #fff6f9 100%);
+      border-color: var(--pink-border);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+
+    .role {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--pink-deep);
+      display: block;
+      margin-bottom: 0.65rem;
+    }
+
+    .card p, .card li {
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    .card ul {
+      padding-left: 1.1rem;
+      margin-bottom: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .card-links {
+      display: flex;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .mini-link {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      background: var(--bg-warm);
+      color: var(--text);
+      border: 1px solid var(--beige-border);
+      padding: 0.22rem 0.55rem;
+      border-radius: 8px;
+    }
+    .mini-link:hover {
+      background: var(--pink-soft);
+      border-color: var(--pink-mid);
+      color: var(--pink-deep);
+      text-decoration: none;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--beige-border);
+      color: var(--text);
+    }
+
+    .tag.pink {
+      background: var(--pink-soft);
+      border-color: var(--pink-border);
+      color: var(--pink-deep);
+    }
+
+    /* Skills Matrix */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1.5px solid var(--beige-border);
+      border-radius: 18px;
+      padding: 1.15rem 1.2rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .skill-box h3 {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--pink-deep);
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Growth Log */
+    .log-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--beige-border);
+      border-radius: 22px;
+      padding: 1.45rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-btn {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1.5px solid var(--beige-border);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 0.34rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { border-color: var(--pink-mid); color: var(--pink-deep); }
+    .filter-btn.active {
+      background: var(--pink-accent);
+      border-color: var(--pink-accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .log-list {
+      border-left: 2px dashed var(--pink-mid);
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .log-entry { position: relative; }
+
+    .log-entry::before {
+      content: "";
+      position: absolute;
+      left: -1.62rem;
+      top: 0.35rem;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--pink-accent);
+      border: 2.5px solid var(--surface);
+      box-shadow: 0 0 0 1.5px var(--pink-mid);
+    }
+
+    .log-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.2rem;
+    }
+
+    .log-date {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .log-entry h3 { font-size: 0.98rem; margin-bottom: 0.2rem; color: var(--text); }
+    .log-entry p { font-size: 0.89rem; color: var(--muted); }
+
+    /* Education & Side Quest Row */
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .edu-item {
+      background: var(--surface);
+      border: 1.5px solid var(--beige-border);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .edu-item h3 { font-size: 0.98rem; color: var(--text); }
+    .edu-item p { font-size: 0.86rem; color: var(--muted); }
+
+    .edu-score {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      border: 1px solid var(--pink-border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding: 1.25rem 1.4rem;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--beige-border);
+      border-radius: 18px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Floating paw animation on click */
+    .float-paw {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.2rem;
+      z-index: 999;
+      animation: pawRise 0.9s ease-out forwards;
+    }
+
+    @keyframes pawRise {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.85) rotate(-10deg); }
+      100% { opacity: 0; transform: translate(-50%, -46px) scale(1.25) rotate(12deg); }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 1.65rem 1.35rem; }
+      .lcd-bar { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Retro-Cute 7-Segment LCD Top Bar -->
+    <nav class="lcd-bar" aria-label="Status bar">
+      <div class="lcd-brand">
+        <span class="window-dots" aria-hidden="true">
+          <span class="dot-1"></span>
+          <span class="dot-2"></span>
+          <span class="dot-3"></span>
+        </span>
+        <span>noyonika.sys // beige-edition</span>
+      </div>
+      <div class="lcd-widgets">
+        <div class="lcd-screen" title="Live local digital clock">
+          <span class="lcd-label">CLK</span>
+          <div id="lcd-clock" class="seg-group" aria-label="Current time"></div>
+        </div>
+        <button class="paw-btn" id="paw-boop" type="button" title="Leave a neko paw">
+          <span>🐾</span>
+          <div id="lcd-paws" class="seg-group"></div>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="badge-row">
+        <span class="cute-badge">🐾 Open Source &amp; WoC 6.0 Contributor</span>
+        <span class="cute-badge cream">B.Sc. CS (Hons. w/ Research) · Kolkata</span>
+      </div>
+
+      <h1>Noyonika Mandal</h1>
+      <p class="subtitle">Product-Minded Software Engineer · Backend, SaaS &amp; Data Engineering</p>
+      <p class="bio">
+        I build production-ready SaaS products, backend billing workflows, and clean developer integrations—bridging technical execution with product strategy and SEO growth. Currently diving deeper into Data Engineering (ETL pipelines &amp; Cloud) while actively contributing to open-source communities.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn primary" href="https://github.com/NoyonikaMandal20" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="mailto:iconic.noyonika@gmail.com">Email Me</a>
+        <a class="btn" href="#projects">Projects</a>
+        <a class="btn" href="#growth-log">Growth Log</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-tile">
+          <div class="stat-meta">
+            <span>GRAD YEAR</span>
+            <strong>CS Honors</strong>
+          </div>
+          <div class="lcd-screen"><div class="seg-group" data-seg="2029" data-h="20"></div></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-meta">
+            <span>PROGRAM</span>
+            <strong>Winter of Code</strong>
+          </div>
+          <div class="lcd-screen"><div class="seg-group" data-seg="6.0" data-h="20"></div></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-meta">
+            <span>NOVEL DRAFT</span>
+            <strong>Words (K)</strong>
+          </div>
+          <div class="lcd-screen"><div class="seg-group" data-seg="40" data-h="20"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 01: Core Competencies -->
+    <section id="skills">
+      <div class="section-head">
+        <div class="section-title">
+          <div class="lcd-screen"><div class="seg-group" data-seg="01" data-h="18"></div></div>
+          <h2>Core Toolkit</h2>
+        </div>
+        <span class="section-note">backend · data · product · oss</span>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>✿ Backend, Cloud &amp; Data</h3>
+          <div class="tag-row">
+            <span class="tag pink">Python</span>
+            <span class="tag pink">PostgreSQL</span>
+            <span class="tag">Supabase</span>
+            <span class="tag">AWS</span>
+            <span class="tag">Docker</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">ETL Pipelines</span>
+            <span class="tag">Git &amp; GitHub</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>✿ Frontend &amp; Design</h3>
+          <div class="tag-row">
+            <span class="tag pink">TypeScript</span>
+            <span class="tag pink">React</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">Tailwind CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">Framer</span>
+            <span class="tag">Canva</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>✿ APIs, Billing &amp; Agentic AI</h3>
+          <div class="tag-row">
+            <span class="tag pink">Stripe</span>
+            <span class="tag">Paddle</span>
+            <span class="tag">Lemon Squeezy</span>
+            <span class="tag">Dodo Payments</span>
+            <span class="tag">Slack API</span>
+            <span class="tag">Brevo API</span>
+            <span class="tag">SDKs &amp; Webhooks</span>
+            <span class="tag pink">Claude · Gemini · Groq</span>
+            <span class="tag">Hugging Face</span>
+            <span class="tag">Google AI Studio</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>✿ Product, Growth &amp; OSS</h3>
+          <div class="tag-row">
+            <span class="tag pink">Product Strategy</span>
+            <span class="tag">SEO Optimization</span>
+            <span class="tag">Technical Writing</span>
+            <span class="tag">Digital Marketing</span>
+            <span class="tag">Code &amp; PR Reviews</span>
+            <span class="tag">DNS &amp; Web Hosting</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: Experience & Projects -->
+    <section id="projects">
+      <div class="section-head">
+        <div class="section-title">
+          <div class="lcd-screen"><div class="seg-group" data-seg="02" data-h="18"></div></div>
+          <h2>Experience &amp; Projects</h2>
+        </div>
+        <span class="section-note">shipped products &amp; community work</span>
+      </div>
+
+      <div class="grid-2">
+        <article class="card featured">
+          <div>
+            <div class="card-top">
+              <div>
+                <h3>ReStay</h3>
+                <span class="role">Founder &amp; Product Engineer</span>
+              </div>
+              <div class="card-links">
+                <a class="mini-link" href="https://restayflow.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+                <a class="mini-link" href="https://github.com/NoyonikaMandal20/restay" target="_blank" rel="noopener">Repo ↗</a>
+              </div>
+            </div>
+            <ul>
+              <li>Architected a production-ready SaaS retention widget with React, Tailwind CSS, and Supabase to help founders intercept churn.</li>
+              <li>Built Supabase Edge Functions for instant server-side billing actions (pause &amp; discount workflows) across Stripe, Paddle, Lemon Squeezy, and Dodo Payments with Smart Ping detection.</li>
+              <li>Wired real-time Slack alerts and Brevo win-back email automation for action-first retention tracking.</li>
+            </ul>
+          </div>
+          <div class="tag-row">
+            <span class="tag pink">SaaS</span>
+            <span class="tag">React</span>
+            <span class="tag">Supabase</span>
+            <span class="tag">Multi-Billing</span>
+          </div>
+        </article>
+
+        <article class="card featured">
+          <div>
+            <div class="card-top">
+              <div>
+                <h3>Open Source &amp; Winter of Code 6.0</h3>
+                <span class="role">Contributor &amp; Community Reviewer</span>
+              </div>
+              <div class="card-links">
+                <a class="mini-link" href="https://github.com/NoyonikaMandal20" target="_blank" rel="noopener">Profile ↗</a>
+              </div>
+            </div>
+            <ul>
+              <li>Selected past the contributor stage for Winter of Code 6.0, collaborating in multi-service Python &amp; TypeScript repositories.</li>
+              <li>Hands-on experience with SDK conventions, idempotent webhook patterns, automated test suites, and technical documentation standards.</li>
+              <li>Active in open-source issue triage, upstream bug fixes, and community pull request reviews.</li>
+            </ul>
+          </div>
+          <div class="tag-row">
+            <span class="tag pink">WoC 6.0</span>
+            <span class="tag">TypeScript SDKs</span>
+            <span class="tag">Python</span>
+            <span class="tag">PR Reviews</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div>
+                <h3>AfterClassDaily</h3>
+                <span class="role">Creator &amp; Content Marketer</span>
+              </div>
+              <div class="card-links">
+                <a class="mini-link" href="https://afterclassdaily.blogspot.com" target="_blank" rel="noopener">Visit ↗</a>
+              </div>
+            </div>
+            <ul>
+              <li>Built and grew a technical &amp; student-life publication through targeted SEO, page-speed tuning, and digital content strategy.</li>
+              <li>Overwrote Blogger's default theme manually with custom CSS for a clean, modern reading experience.</li>
+            </ul>
+          </div>
+          <div class="tag-row">
+            <span class="tag pink">SEO</span>
+            <span class="tag">Custom CSS</span>
+            <span class="tag">Content Strategy</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div>
+                <h3>Student Feedback System</h3>
+                <span class="role">Backend Developer · Capstone</span>
+              </div>
+            </div>
+            <ul>
+              <li>Built a terminal-based Python CRUD application to securely capture, store, and analyze student feedback.</li>
+              <li>Designed the relational MySQL database schema and connected it cleanly via Python Connector.</li>
+            </ul>
+          </div>
+          <div class="tag-row">
+            <span class="tag pink">Python</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Relational DB</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03: Engineering Growth Log -->
+    <section id="growth-log">
+      <div class="section-head">
+        <div class="section-title">
+          <div class="lcd-screen"><div class="seg-group" data-seg="03" data-h="18"></div></div>
+          <h2>Growth Log</h2>
+        </div>
+        <span class="section-note">notes from the learning curve</span>
+      </div>
+
+      <div class="log-panel">
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-tag="all">All</button>
+          <button class="filter-btn" data-tag="open-source">Open Source</button>
+          <button class="filter-btn" data-tag="backend-data">Backend &amp; Data</button>
+          <button class="filter-btn" data-tag="product">Product &amp; Writing</button>
+        </div>
+        <div class="log-list" id="log-list"></div>
+      </div>
+    </section>
+
+    <!-- 04: Education & Creative Side-Quest -->
+    <section id="education">
+      <div class="section-head">
+        <div class="section-title">
+          <div class="lcd-screen"><div class="seg-group" data-seg="04" data-h="18"></div></div>
+          <h2>Education &amp; Off-Screen</h2>
+        </div>
+        <span class="section-note">academics &amp; storytelling</span>
+      </div>
+
+      <div class="edu-list">
+        <div class="edu-item">
+          <div>
+            <h3>West Bengal State University · Kolkata</h3>
+            <p>B.Sc. in Computer Science (Honors with Research) · 2025 – 2029</p>
+          </div>
+          <span class="edu-score">CS SGPA: A+</span>
+        </div>
+
+        <div class="edu-item">
+          <div>
+            <h3>Barasat Indira Gandhi Memorial High School</h3>
+            <p>Class 12 (CBSE) · 2021 – 2023</p>
+          </div>
+          <span class="edu-score">84%</span>
+        </div>
+
+        <div class="edu-item">
+          <div>
+            <h3>Julien Day School · Kolkata</h3>
+            <p>Class 10 (ICSE) · 2014 – 2021</p>
+          </div>
+          <span class="edu-score">97%</span>
+        </div>
+
+        <div class="edu-item" style="background: linear-gradient(135deg, #fff 0%, #fdf2f6 100%); border-color: var(--pink-border);">
+          <div>
+            <h3>Author · Psychological Horror Novel</h3>
+            <p>Outlining, drafting, and revising an ongoing 40k-word manuscript—building long-term discipline, narrative pacing, and audience psychology.</p>
+          </div>
+          <span class="edu-score">40K Words</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>🐾 Crafted in cream, pink &amp; 7-segment digits</span>
+      <span>© 2026 Noyonika Mandal · <a href="mailto:iconic.noyonika@gmail.com">iconic.noyonika@gmail.com</a></span>
+    </footer>
+  </div>
+
+  <script>
+    /* --- 1. Authentic SVG 7-Segment Display Renderer --- */
+    const SEG_MAP = {
+      "0": [1, 1, 1, 1, 1, 1, 0],
+      "1": [0, 1, 1, 0, 0, 0, 0],
+      "2": [1, 1, 0, 1, 1, 0, 1],
+      "3": [1, 1, 1, 1, 0, 0, 1],
+      "4": [0, 1, 1, 0, 0, 1, 1],
+      "5": [1, 0, 1, 1, 0, 1, 1],
+      "6": [1, 0, 1, 1, 1, 1, 1],
+      "7": [1, 1, 1, 0, 0, 0, 0],
+      "8": [1, 1, 1, 1, 1, 1, 1],
+      "9": [1, 1, 1, 1, 0, 1, 1],
+      "-": [0, 0, 0, 0, 0, 0, 1]
+    };
+
+    const SEG_PATHS = [
+      "M5,3 L23,3 L20,7 L8,7 Z",       // a (top)
+      "M24,4 L24,22 L20,19 L20,8 Z",   // b (top-right)
+      "M24,26 L24,44 L20,40 L20,29 Z", // c (bottom-right)
+      "M5,45 L23,45 L20,41 L8,41 Z",   // d (bottom)
+      "M4,26 L8,29 L8,40 L4,44 Z",     // e (bottom-left)
+      "M4,4 L8,8 L8,19 L4,22 Z",       // f (top-left)
+      "M6,24 L9,21 L19,21 L22,24 L19,27 L9,27 Z" // g (middle)
+    ];
+
+    function makeSegChar(ch, height = 18) {
+      if (ch === ":") {
+        const w = Math.round(height * 0.28);
+        return `<svg class="seg-digit" width="${w}" height="${height}" viewBox="0 0 10 48" aria-hidden="true">
+          <circle cx="5" cy="15" r="3" fill="var(--seg-on)"/>
+          <circle cx="5" cy="33" r="3" fill="var(--seg-on)"/>
+        </svg>`;
+      }
+      if (ch === ".") {
+        const w = Math.round(height * 0.26);
+        return `<svg class="seg-digit" width="${w}" height="${height}" viewBox="0 0 10 48" aria-hidden="true">
+          <circle cx="5" cy="42" r="3" fill="var(--seg-on)"/>
+        </svg>`;
+      }
+      const bits = SEG_MAP[ch] || [0, 0, 0, 0, 0, 0, 0];
+      const w = Math.round(height * 0.58);
+      const paths = SEG_PATHS.map((d, i) =>
+        `<path d="${d}" fill="${bits[i] ? "var(--seg-on)" : "var(--seg-off)"}"/>`
+      ).join("");
+      return `<svg class="seg-digit" width="${w}" height="${height}" viewBox="0 0 28 48" aria-hidden="true">${paths}</svg>`;
+    }
+
+    function renderSegDisplay(el, text, height = 18) {
+      el.innerHTML = String(text).split("").map((c) => makeSegChar(c, height)).join("");
+    }
+
+    // Static 7-segment displays (stats & section numbers)
+    document.querySelectorAll("[data-seg]").forEach((el) => {
+      renderSegDisplay(el, el.dataset.seg, Number(el.dataset.h) || 18);
+    });
+
+    // Live 7-segment clock
+    const clockEl = document.getElementById("lcd-clock");
+    function updateClock() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      renderSegDisplay(clockEl, `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`, 17);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Interactive 7-segment Neko Paw counter
+    const pawEl = document.getElementById("lcd-paws");
+    const pawBtn = document.getElementById("paw-boop");
+    let pawCount = Number(localStorage.getItem("noyonika_paws") || "7");
+
+    function renderPaws() {
+      renderSegDisplay(pawEl, String(pawCount).padStart(3, "0"), 15);
+    }
+    renderPaws();
+
+    pawBtn.addEventListener("click", (e) => {
+      pawCount = (pawCount + 1) % 1000;
+      localStorage.setItem("noyonika_paws", String(pawCount));
+      renderPaws();
+
+      const paw = document.createElement("span");
+      paw.className = "float-paw";
+      paw.textContent = "🐾";
+      paw.style.left = `${e.clientX}px`;
+      paw.style.top = `${e.clientY}px`;
+      document.body.appendChild(paw);
+      setTimeout(() => paw.remove(), 900);
+    });
+
+    /* --- 2. Filterable Engineering Growth Log --- */
+    const LOG_ENTRIES = [
+      {
+        date: "2026 · Q4",
+        tag: "open-source",
+        title: "Stepping into Winter of Code 6.0 & multi-service codebases",
+        note: "Transitioned from standalone scripts to navigating real production monorepos—practicing SDK conventions, contract testing, documentation hygiene, and community PR reviews."
+      },
+      {
+        date: "2026 · Q4",
+        tag: "backend-data",
+        title: "Exploring Data Engineering, ETL pipelines & Cloud",
+        note: "Expanding my backend foundation in Python, PostgreSQL, and Docker toward structured ETL workflows and cloud data architecture."
+      },
+      {
+        date: "2026",
+        tag: "product",
+        title: "Shipping ReStay end-to-end with multi-gateway billing",
+        note: "Architected server-side Edge Functions to handle real-time pause/discount flows across four payment providers, paired with automated Slack and email retention triggers."
+      },
+      {
+        date: "Ongoing",
+        tag: "product",
+        title: "Writing, SEO & long-form storytelling",
+        note: "Balancing CS Honors coursework with technical content growth on AfterClassDaily and revising a 40k-word psychological horror manuscript."
+      }
+    ];
+
+    const listEl = document.getElementById("log-list");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function renderLogs(filter = "all") {
+      const items = filter === "all"
+        ? LOG_ENTRIES
+        : LOG_ENTRIES.filter((entry) => entry.tag === filter);
+
+      listEl.innerHTML = items.map((entry) => `
+        <article class="log-entry">
+          <div class="log-head">
+            <span class="log-date">${entry.date}</span>
+            <span class="tag pink">${entry.tag}</span>
+          </div>
+          <h3>${entry.title}</h3>
+          <p>${entry.note}</p>
+        </article>
+      `).join("");
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderLogs(btn.dataset.tag);
+      });
+    });
+
+    renderLogs();
+  </script>
+</body>
+</html>
